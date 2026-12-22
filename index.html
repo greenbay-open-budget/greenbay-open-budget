@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Green Bay Open Budget</title>
+<meta name="claude:search" content="A searchable explorer of the City of Green Bay budget for 2025, 2026 and the 2027 proposal, built from the city's own budget books. Visitors search every line item by keyword, filter by fund and category, see where the money goes by department, and review spending lines that came in well over budget. It works like an open checkbook or budget transparency portal, with a source page cited for every number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#10151d);--ink:light-dark(#16181d,#eef1f5);--mute:light-dark(#4a4f57,#b4bcc8);--navy:#1b2a41;--acc:#f26b38;--acc2:light-dark(#c2461b,#ff8a5c);--peach:light-dark(#fde6da,#2a1d17);--line:light-dark(#dfe3ea,#2a3442);--panel:light-dark(#ffffff,#161d28);--up:light-dark(#c2461b,#ff8a5c);--down:light-dark(#1f6f4a,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Archivo Black',Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,4vw,38px)}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:10px 0 0}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#c9d3e0;margin-bottom:clamp(20px,3vw,36px)}
+.top b{color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}
+.hero .lede{color:#d6dde8}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px}
+.stat .n{font-family:'Archivo Black',Inter,sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.stat .l{font-size:14px;color:#c9d3e0}
+.stat .c{font-size:14px;color:#ffb08f;font-weight:600}
+.bars h3{margin:0 0 4px;font-size:17px}
+.bars .note{font-size:13px;color:#c9d3e0;margin:0 0 12px}
+.bar{display:grid;grid-template-columns:minmax(0,11.5em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:5px 0;font-size:14px}
+.bar .t{color:#e6eaf0;overflow-wrap:anywhere}
+.bar .track{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;align-items:center;gap:8px}
+.bar .fill{height:16px;background:var(--acc);border-radius:2px;min-width:3px}
+.bar .v{white-space:nowrap;font-weight:600;color:#fff}
+.bar .d{white-space:nowrap;color:#c9d3e0;font-size:13px}
+@media(max-width:480px){.bar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div class="top"><span><b>Green Bay Open Budget</b> · built from the city's own budget books</span><span>Alan Greenberg for Mayor</span></div>
+  <div class="hgrid">
+   <div>
+    <h1 id="headline">Green Bay plans to spend $149.6 million in 2027, up 4% in one year.</h1>
+    <p class="lede">Every line of the city budget, searchable in plain English. Look up any department, any account and any year, and see the page in the city's own budget book where the number comes from.</p>
+    <div class="stats">
+     <div class="stat"><div class="n">$149.6M</div><div class="l">2027 city budget, levy-supported funds (proposed)</div><div class="c">+$5.8M (+4.0%) vs. 2026</div></div>
+     <div class="stat"><div class="n">$69.4M</div><div class="l">City property tax levy, 2027 (proposed)</div><div class="c">+$2.0M (+2.9%) vs. 2026</div></div>
+     <div class="stat"><div class="n">$8.62</div><div class="l">City tax rate per $1,000 of assessed value</div><div class="c">up from $8.37 (+3.0%)</div></div>
+     <div class="stat"><div class="n">+$62.50</div><div class="l">More a year in city tax on a $250,000 home, if its assessment stays the same</div><div class="c">City part of the bill only</div></div>
+    </div>
+   </div>
+   <div class="bars" id="bars">
+    <h3>Where the 2027 money goes</h3>
+    <p class="note">Levy-supported spending by department, proposed 2027, with the change from 2026.</p>
+    <div id="barlist"></div>
+    <p class="note" style="margin-top:12px">Source: 2027 Proposed Budget, "Historical Levy Support Budget Expenditures," PDF page 12. Bellevue pays its own share of the joint fire service, so the city's total leaves it out. "Miscellaneous" is a net savings line of −$2.1M and isn't drawn.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<style>
+.search{background:var(--bg)}
+.controls{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:860px){.controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.controls .q{grid-column:1/-1}}
+.controls input,.controls select{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.controls input:focus,.controls select:focus{border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{min-height:44px;padding:8px 14px;border:2px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--acc)}
+.count{margin:16px 0 8px;color:var(--mute);font-size:15px}
+.count b{color:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+#results tbody tr.item{cursor:pointer}
+#results tbody tr.item:hover{background:var(--panel)}
+.nm{font-weight:600}
+.sub{font-size:13px;color:var(--mute)}
+.up{color:var(--up);font-weight:600}.down{color:var(--down);font-weight:600}
+tr.det td{background:var(--panel);text-align:left;padding:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 18px}
+.dgrid div span{display:block;font-size:13px;color:var(--mute)}
+.dgrid div b{font-size:16px}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
+.more[hidden]{display:none}
+.more{display:block;margin:18px auto 0;min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:600px){.stack tr.det{display:block}.stack tr.det td{display:block;padding:12px}.stack tr.det td::before{display:none}}
+</style>
+<section class="band search" id="search">
+ <div class="wrap">
+  <h2>Search every line of the budget</h2>
+  <p class="lede">About 2,100 line items from every city fund. Type a word like "overtime," "snow" or "software," or pick a department. Tap any row to see every year and the source page.</p>
+  <div class="controls">
+   <input class="q" id="q" type="search" placeholder="Search: overtime, police, snow, software…" aria-label="Search the budget" autocomplete="off">
+   <select id="grp" aria-label="Fund"><option value="">All funds</option></select>
+   <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+   <select id="sort" aria-label="Sort">
+    <option value="big">Largest in 2027</option>
+    <option value="up">Biggest increase</option>
+    <option value="down">Biggest decrease</option>
+    <option value="az">A to Z</option>
+   </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="count" id="count">Loading the budget lines…</p>
+  <div class="scroll">
+   <table class="stack" id="results">
+    <thead><tr><th>Budget line</th><th>2026 budget</th><th>2027 proposed</th><th>Change</th><th>2025 actually spent</th></tr></thead>
+    <tbody id="rows"></tbody>
+   </table>
+  </div>
+  <button class="more" id="more" hidden>Show 40 more</button>
+ </div>
+</section>
+
+<style>
+.questions{background:var(--peach)}
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:22px}
+.qcard{background:var(--panel);border-radius:10px;padding:16px 18px}
+.qcard .a{font-size:13px;color:var(--mute)}
+.qcard .t{font-weight:700;font-size:17px;margin:2px 0 10px}
+.qcard .big{font-family:'Archivo Black',Inter,sans-serif;font-size:26px;color:var(--acc2);line-height:1.1}
+.qcard .s{font-size:14px;color:var(--mute);margin-top:6px}
+.qcard .pg{font-size:13px;color:var(--mute);margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tabs button{min-height:44px;padding:8px 16px;border:2px solid var(--navy);border-radius:22px;background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+</style>
+<section class="band questions" id="questions">
+ <div class="wrap">
+  <h2>Questions worth asking</h2>
+  <p class="lede">Lines where actual spending came in at least 20% and $50,000 over the city's own revised budget. A flag is a question, not an accusation: grants, reimbursements or money carried over from earlier years can explain some of these. Each one deserves a plain answer.</p>
+  <div class="tabs" role="group" aria-label="Which funds">
+   <button id="t-gf" aria-pressed="true">Day-to-day services</button>
+   <button id="t-other" aria-pressed="false">Projects, TIFs and other funds</button>
+  </div>
+  <p class="lede" id="tabnote"></p>
+  <div class="qlist" id="qlist"></div>
+ </div>
+</section>
+
+<style>
+.changes .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:760px){.changes .cols{grid-template-columns:minmax(0,1fr)}}
+.changes h3{margin:0 0 8px;font-size:18px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.crow .a{font-size:13px;color:var(--mute)}
+.crow .v{font-weight:700;text-align:right;white-space:nowrap}
+.crow .r{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap}
+</style>
+<section class="band changes" id="changes">
+ <div class="wrap">
+  <h2>What changes most from 2026 to 2027</h2>
+  <p class="lede">The spending lines with the biggest dollar changes in the 2027 proposal, across every fund. Capital projects swing from year to year as big jobs start and finish, so a drop to $0 often means a project is done, not cut.</p>
+  <div class="cols">
+   <div><h3>Biggest increases</h3><div id="inc"></div></div>
+   <div><h3>Biggest decreases</h3><div id="dec"></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.about{background:var(--navy);color:#e6eaf0}
+.about h2{color:#fff}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:760px){.agrid{grid-template-columns:minmax(0,1fr)}}
+.about h3{color:#fff;margin:0 0 6px;font-size:18px}
+.about p,.about li{color:#d6dde8;font-size:15px}
+.about ul{padding-left:1.1em;margin:6px 0}
+.fp{font-size:13px;color:#c9d3e0;overflow-wrap:anywhere}
+.fp code{color:#fff}
+.foot{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#c9d3e0}
+</style>
+<section class="band about" id="about">
+ <div class="wrap">
+  <h2>Where these numbers come from</h2>
+  <div class="agrid">
+   <div>
+    <h3>The source</h3>
+    <p>Every number comes from the City of Green Bay's own budget books, published on the city's website: the 2025 Adopted Budget, the 2026 Adopted Budget and the 2027 Proposed Budget (Oct. 29, 2026). Each line names the PDF page it came from, so you can check it yourself.</p>
+    <h3 style="margin-top:18px">What it shows, and what it doesn't</h3>
+    <ul>
+     <li><b>Budgets</b> are what the city plans to spend. <b>Actual</b> figures are what it spent in a finished year (2023, 2024 and 2025).</li>
+     <li>The 2027 figures are the <b>proposal</b>. The final adopted 2027 budget may differ.</li>
+     <li>This isn't every check the city writes. A public records request for the city's full payment register is pending, and every payment and vendor will be added when it arrives.</li>
+     <li>Negative numbers in "money coming in" lines are revenue, the way the city's reports show it.</li>
+     <li>Account names in the city's reports are cut off at 16 characters. Common ones are spelled out here; the rest are shown as printed.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Check that nothing was changed</h3>
+    <p>These are the SHA-256 fingerprints of the three budget files this site was built from. Anyone can download the same files from the city and confirm they match.</p>
+    <div class="fp" id="fps"></div>
+    <h3 style="margin-top:18px">Who built this</h3>
+    <p>Alan Greenberg built this on his own time as a volunteer for his campaign. No company built it or was paid for it, and no company Alan owns will ever take a city contract. As mayor, he'd have city staff build the official version, or award it through open public bidding.</p>
+   </div>
+  </div>
+  <div class="foot"><span>votegreenbergformayor@gmail.com · 920-343-6792</span><span>Paid for by Alan Greenberg for Mayor</span></div>
+ </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = (n, short) => {
+  if (n == null) return '—';
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (short && a >= 1e6) return s + '$' + (a/1e6).toFixed(a >= 1e7 ? 1 : 2).replace(/\.?0+$/,'') + 'M';
+  if (short && a >= 1e4) return s + '$' + Math.round(a/1e3) + 'K';
+  return s + '$' + Math.round(a).toLocaleString('en-US');
+};
+const pct = (a, b) => (b && Math.abs(b) > 0) ? ((a - b) / Math.abs(b) * 100) : null;
+const BOOK = {'2025':'2025 Adopted Budget','2026':'2026 Adopted Budget','2027':'2027 Proposed Budget'};
+let D = null, list = [], shown = 0, open = new Set();
+
+async function load() {
+  const res = await fetch('data.json');
+  const reader = res.body.getReader(); let got = 0; const parts = [];
+  for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length;
+    $('count').textContent = 'Loading the budget lines… ' + Math.round(got/1024) + ' KB'; }
+  const txt = new TextDecoder().decode(await new Blob(parts).arrayBuffer());
+  return JSON.parse(txt);
+}
+
+function drawBars() {
+  const rows = D.summary.map(r => ({n:r[0], v:r[5], prev:r[4]})).filter(r => r.v > 0).sort((a,b) => b.v - a.v);
+  const max = rows[0].v;
+  $('barlist').innerHTML = rows.map(r => {
+    const p = pct(r.v, r.prev), w = Math.max(1, r.v / max * 100);
+    const d = p == null ? '' : (p >= 0 ? '+' : '−') + Math.abs(p).toFixed(1) + '%';
+    return `<div class="bar"><div class="t">${esc(r.n)}</div><div class="track"><div><div class="fill" style="width:${w}%"></div></div><div><span class="v">${money(r.v,true)}</span> <span class="d">${d}</span></div></div></div>`;
+  }).join('');
+}
+
+function fill() {
+  const grps = [...new Set(D.rows.map(r => r.grp))];
+  $('grp').innerHTML += grps.map(g => `<option>${esc(g)}</option>`).join('');
+  const cats = ['Wages & salaries','Benefits & paid leave','Training, travel & dues','Contracted services','Supplies & materials','Repairs, equipment & construction','Utilities & phones','Insurance','Debt payments','Other','Money coming in'];
+  $('cat').innerHTML += cats.map(c => `<option>${esc(c)}</option>`).join('');
+  const chips = ['Overtime','Police','Fire','Snow','Packers','Software','Street light','Debt','TIF','Consult'];
+  $('chips').innerHTML = chips.map(c => `<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join('');
+  D.rows.forEach((r, i) => { r.i = i; r.hay = [r.n, r.raw, r.area, r.cat, r.grp, r.a].join(' ').toLowerCase(); });
+}
+
+function run() {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const g = $('grp').value, c = $('cat').value, s = $('sort').value;
+  list = D.rows.filter(r => (!g || r.grp === g) && (!c || r.cat === c) && words.every(w => r.hay.includes(w)));
+  const v27 = r => r.v.p2027 ?? 0, v26 = r => r.v.b2026 ?? 0;
+  const key = {big: r => -Math.abs(v27(r)), up: r => -(v27(r) - v26(r)), down: r => (v27(r) - v26(r)), az: null}[s];
+  if (key) list.sort((a,b) => key(a) - key(b)); else list.sort((a,b) => a.n.localeCompare(b.n));
+  shown = 0; open.clear(); $('rows').innerHTML = ''; more();
+  const spend = list.filter(r => r.cat !== 'Money coming in').reduce((t,r) => t + (r.v.p2027 ?? 0), 0);
+  $('count').innerHTML = `<b>${list.length.toLocaleString('en-US')}</b> lines` + (words.length || g || c ? ` · 2027 proposed spending in these lines: <b>${money(spend)}</b>` : '');
+}
+
+function rowHtml(r) {
+  const a = r.v.b2026, b = r.v.p2027, ch = (b ?? 0) - (a ?? 0), p = pct(b ?? 0, a ?? 0);
+  const cls = r.cat === 'Money coming in' ? '' : ch > 0 ? 'up' : ch < 0 ? 'down' : '';
+  const chTxt = ch === 0 ? '—' : (ch > 0 ? '+' : '−') + money(Math.abs(ch)) + (p != null && Math.abs(p) < 1000 ? ` (${ch > 0 ? '+' : '−'}${Math.abs(p).toFixed(0)}%)` : '');
+  return `<tr class="item" data-i="${r.i}" tabindex="0" aria-expanded="${open.has(r.i)}"><td><div class="nm">${esc(r.n)}</div><div class="sub">${esc(r.area)} · ${esc(r.cat)} · acct ${esc(r.a)}</div></td><td>${money(a)}</td><td>${money(b)}</td><td class="${cls}">${chTxt}</td><td>${money(r.v.a2025)}</td></tr>`;
+}
+
+function detHtml(r) {
+  const v = r.v, f = [
+    ['2023 actually spent', v.a2023], ['2024 budget', v.b2024], ['2024 revised budget', v.r2024], ['2024 actually spent', v.a2024],
+    ['2025 budget', v.b2025], ['2025 revised budget', v.r2025], ['2025 actually spent', v.a2025], ['2026 budget', v.b2026], ['2027 proposed', v.p2027]];
+  const src = Object.entries(r.p).map(([b, pg]) => `${BOOK[b]}, PDF page ${pg}`).join(' · ');
+  return `<tr class="det"><td colspan="5"><div class="dgrid">${f.filter(x => x[1] != null).map(x => `<div><span>${x[0]}</span><b>${money(x[1])}</b></div>`).join('')}</div>
+  <div class="src">Fund: ${esc(r.grp)} · As printed by the city: "${esc(r.raw)}" (account ${esc(r.a)})<br>Source: ${esc(src)}</div></td></tr>`;
+}
+
+function more() {
+  const next = list.slice(shown, shown + 40);
+  $('rows').insertAdjacentHTML('beforeend', next.map(rowHtml).join(''));
+  shown += next.length;
+  $('more').hidden = shown >= list.length;
+}
+
+function toggle(tr) {
+  const i = +tr.dataset.i, r = D.rows[i];
+  if (open.has(i)) { open.delete(i); tr.nextElementSibling?.classList.contains('det') && tr.nextElementSibling.remove(); tr.setAttribute('aria-expanded','false'); }
+  else { open.add(i); tr.insertAdjacentHTML('afterend', detHtml(r)); tr.setAttribute('aria-expanded','true'); }
+}
+
+let tab = 'gf';
+function flags() {
+  const out = [];
+  for (const r of D.rows) {
+    if (r.cat === 'Money coming in') continue;
+    for (const y of ['2025','2024']) {
+      const b = r.v['r' + y], a = r.v['a' + y];
+      if (b > 0 && a != null && a - b >= 50000 && a >= 1.2 * b) out.push({r, y, b, a, over: a - b});
+    }
+  }
+  const gf = r => r.grp.startsWith('General Fund');
+  const pick = out.filter(x => tab === 'gf' ? gf(x.r) : !gf(x.r)).sort((a,b) => b.over - a.over).slice(0, 24);
+  $('tabnote').textContent = tab === 'gf'
+    ? 'Day-to-day departments, where budgets are set fresh each year. Overtime stands out.'
+    : 'Capital projects and TIF districts often spend money budgeted in earlier years, so some of these may not be overspending at all. They are still fair to ask about.';
+  $('qlist').innerHTML = pick.map(x => `<div class="qcard"><div class="a">${esc(x.r.area)} · ${x.y}</div><div class="t">${esc(x.r.n)}</div>
+    <div class="big">${money(x.over)} over</div><div class="s">Revised budget ${money(x.b)} · actually spent ${money(x.a)} (${Math.round(x.a / x.b * 100)}% of budget)</div>
+    <div class="pg">Source: ${esc(BOOK[String(+x.y + 2)] || '')}, PDF page ${esc(x.r.p[String(+x.y + 2)] ?? '')}</div></div>`).join('') || '<p>No lines meet this test.</p>';
+}
+
+function changes() {
+  const ch = D.rows.filter(r => r.cat !== 'Money coming in' && r.v.p2027 != null && r.v.b2026 != null).map(r => ({r, d: r.v.p2027 - r.v.b2026}));
+  const line = x => `<div class="crow"><div><div>${esc(x.r.n)}</div><div class="a">${esc(x.r.area)}</div></div><div><div class="v ${x.d > 0 ? 'up' : 'down'}">${x.d > 0 ? '+' : '−'}${money(Math.abs(x.d))}</div><div class="r">${money(x.r.v.b2026, true)} → ${money(x.r.v.p2027, true)}</div></div></div>`;
+  $('inc').innerHTML = ch.filter(x => x.d > 0).sort((a,b) => b.d - a.d).slice(0, 10).map(line).join('');
+  $('dec').innerHTML = ch.filter(x => x.d < 0).sort((a,b) => a.d - b.d).slice(0, 10).map(line).join('');
+}
+
+function fps() {
+  $('fps').innerHTML = Object.values(D.pdfs).map(p => `<p><b style="color:#fff">${esc(p.title)}</b><br><code>${esc(p.sha)}</code></p>`).join('');
+}
+
+load().then(d => {
+  D = d; drawBars(); fill(); run(); flags(); changes(); fps();
+  let t; $('q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 120); });
+  ['grp','cat','sort'].forEach(id => $(id).addEventListener('change', run));
+  $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.dataset.q; run(); } });
+  $('more').addEventListener('click', more);
+  $('rows').addEventListener('click', e => { const tr = e.target.closest('tr.item'); if (tr) toggle(tr); });
+  $('rows').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.item')) { e.preventDefault(); toggle(e.target); } });
+  $('t-gf').addEventListener('click', () => { tab = 'gf'; $('t-gf').setAttribute('aria-pressed','true'); $('t-other').setAttribute('aria-pressed','false'); flags(); });
+  $('t-other').addEventListener('click', () => { tab = 'other'; $('t-other').setAttribute('aria-pressed','true'); $('t-gf').setAttribute('aria-pressed','false'); flags(); });
+  addEventListener('claude:export', e => e.detail.setRows('#results', list.map(r => ({'Budget line': r.n, 'Department or fund': r.area, 'Category': r.cat, 'Account': r.a,
+    '2026 budget': money(r.v.b2026), '2027 proposed': money(r.v.p2027), '2025 actually spent': money(r.v.a2025),
+    'Source': Object.entries(r.p).map(([b, pg]) => `${BOOK[b]}, PDF page ${pg}`).join('; ')}))));
+}).catch(err => { $('count').textContent = 'The budget data could not load. Please refresh the page.'; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
