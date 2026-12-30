@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Green Bay Open Budget</title>
-<meta name="claude:search" content="A searchable explorer of the City of Green Bay budget for 2025, 2026 and the 2027 proposal, built from the city's own budget books. Visitors search every line item by keyword, filter by fund and category, see where the money goes by department, and review spending lines that came in well over budget. It works like an open checkbook or budget transparency portal, with a source page cited for every number.">
+<meta name="claude:search" content="A searchable explorer of the City of Green Bay budget for 2025, 2026 and the 2027 proposal, plus every payment in the city check register from 2016 to 2026, built from the city\'s own records. Visitors search budget lines and payees, see who the city pays each year, and open a list of payments worth a closer look, such as repeat amounts and sudden jumps. It works like an open checkbook or budget transparency portal, with a source cited for every number.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,6 +58,7 @@ button,select,input{font:inherit;font-size:16px}
    <div>
     <h1 id="headline">Green Bay plans to spend $149.6 million in 2027, up 4% in one year.</h1>
     <p class="lede">Every line of the city budget, searchable in plain English. Look up any department, any account and any year, and see the page in the city's own budget book where the number comes from.</p>
+    <p style="margin:16px 0 0"><a href="#payments" style="display:inline-block;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:8px;min-height:44px">See who the city pays: every check since 2016 →</a></p>
     <div class="stats">
      <div class="stat"><div class="n">$149.6M</div><div class="l">2027 city budget, levy-supported funds (proposed)</div><div class="c">+$5.8M (+4.0%) vs. 2026</div></div>
      <div class="stat"><div class="n">$69.4M</div><div class="l">City property tax levy, 2027 (proposed)</div><div class="c">+$2.0M (+2.9%) vs. 2026</div></div>
@@ -178,6 +179,214 @@ tr.det td{background:var(--panel);text-align:left;padding:14px}
 </section>
 
 <style>
+.pay{background:var(--bg)}
+.pstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin-top:22px}
+@media(max-width:760px){.pstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pstats .n{font-family:'Archivo Black',Inter,sans-serif;font-size:clamp(22px,2.8vw,30px);line-height:1.1}
+.pstats .l{font-size:14px;color:var(--mute)}
+.ybars{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:26px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ybar{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px;color:var(--mute)}
+.ybar .f{background:var(--navy);border-radius:2px 2px 0 0;min-height:2px}
+:root[data-theme=dark] .ybar .f{background:#6d8bb8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ybar .f{background:#6d8bb8}}
+.ybar .v{font-weight:600;color:var(--ink);margin-bottom:3px;white-space:nowrap}
+.ylab{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
+.ynote{font-size:13px;color:var(--mute);margin-top:8px}
+.review-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:640px;margin:30px 0 0;min-height:64px;padding:14px 26px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:700 20px/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 #b4471f}
+.review-btn:hover{filter:brightness(1.05)}
+.review-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b4471f}
+.review-btn .ic{font-size:24px}
+.review-btn .ct{background:rgba(0,0,0,.18);border-radius:20px;padding:2px 10px;font-size:15px}
+.review{margin-top:20px;background:var(--peach);border-radius:12px;padding:clamp(16px,2.5vw,26px)}
+.review[hidden]{display:none}
+.review h3{margin:0 0 6px;font-size:20px}
+.review p{margin:6px 0;color:var(--mute);max-width:80ch}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;margin-top:16px}
+.rcard{background:var(--panel);border-radius:10px;padding:14px 16px;border-left:5px solid var(--acc)}
+.rcard .k{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--acc2)}
+.rcard .t{font-weight:700;font-size:16px;margin:3px 0 6px;overflow-wrap:anywhere}
+.rcard .big{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;line-height:1.1}
+.rcard .s{font-size:14px;color:var(--mute);margin-top:6px}
+.rcard .w{font-size:13px;color:var(--mute);margin-top:8px;font-style:italic}
+.pcontrols{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-top:26px}
+@media(max-width:860px){.pcontrols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pcontrols .q{grid-column:1/-1}}
+.pcontrols input,.pcontrols select{width:100%;min-height:48px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.pcontrols input:focus,.pcontrols select:focus{border-color:var(--acc)}
+#ptable tbody tr.item{cursor:pointer}
+#ptable tbody tr.item:hover{background:var(--panel)}
+.mini{width:100%;margin-top:10px;font-size:14px}
+.mini td,.mini th{padding:5px 8px}
+details.mcheck{margin-top:28px}
+details.mcheck summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.stack .mini thead{display:table-header-group}.stack .mini tr{display:table-row;padding:0}.stack .mini td{display:table-cell;padding:5px 6px;text-align:right;border-bottom:1px solid var(--line)}.stack .mini td:first-child{text-align:left}.stack .mini td::before{display:none}.mini{font-size:12px}}
+.ok{color:var(--down);font-weight:700}.no{color:var(--up);font-weight:700}
+</style>
+<section class="band pay" id="payments">
+ <div class="wrap">
+  <h2>Who the city pays</h2>
+  <p class="lede">Every payment in the city's own check register, January 2016 through November 2026. Each month below is added up and matched, to the cent, against the total printed at the bottom of the city's report.</p>
+  <div class="pstats" id="pstats"></div>
+  <div class="ybars" id="ybars" aria-label="Total paid by year"></div>
+  <div class="ylab" id="ylab"></div>
+  <p class="ynote" id="ynote"></p>
+
+  <button class="review-btn" id="review-btn" type="button" aria-expanded="false" aria-controls="review"><span class="ic" aria-hidden="true">🔍</span> <span id="rb-label">Show payments worth a closer look</span> <span class="ct" id="rb-count"></span></button>
+  <div class="review" id="review" hidden>
+   <h3>Payments worth a closer look</h3>
+   <p>These payments to companies and organizations match simple patterns that are worth a question. <b>A flag is not an accusation.</b> Most will have a plain answer, like a contract paid in two parts, a big construction project, or a development grant the Council approved. Payroll, taxes, debt, other governments and payments to individuals are left out.</p>
+   <div class="tabs" role="group" aria-label="Which pattern" id="rtabs">
+    <button type="button" data-k="" aria-pressed="true">All</button>
+    <button type="button" data-k="dup" aria-pressed="false">Same amount twice</button>
+    <button type="button" data-k="jump" aria-pressed="false">Sudden big jump</button>
+    <button type="button" data-k="round" aria-pressed="false">Large round amount</button>
+   </div>
+   <div class="rcards" id="rcards"></div>
+   <button class="more" id="rmore" hidden>Show 30 more</button>
+  </div>
+
+  <div class="pcontrols">
+   <input class="q" id="pq" type="search" placeholder="Search a company: asphalt, Axon, consulting…" aria-label="Search who the city pays" autocomplete="off">
+   <select id="pkind" aria-label="Type of payee"><option value="">All payees</option></select>
+   <select id="pyear" aria-label="Year"><option value="">All years</option></select>
+   <select id="psort" aria-label="Sort">
+    <option value="big">Most paid</option>
+    <option value="n">Most payments</option>
+    <option value="az">A to Z</option>
+   </select>
+  </div>
+  <p class="count" id="pcount">Loading payments…</p>
+  <div class="scroll">
+   <table class="stack" id="ptable">
+    <thead><tr><th>Paid to</th><th>Total paid</th><th>Payments</th><th>Largest payment</th><th>Years paid</th></tr></thead>
+    <tbody id="prows"></tbody>
+   </table>
+  </div>
+  <button class="more" id="pmore" hidden>Show 40 more</button>
+
+  <details class="mcheck">
+   <summary>Check the math: every month matched to the city's total</summary>
+   <p class="lede">The sum of every payment we read from each monthly report, next to the "FINAL TOTAL" the city printed on that report. Voided checks are included here because the city's total includes them, but they're left out of the "total paid" figures above.</p>
+   <div class="scroll"><table class="stack mini" id="mtable"><thead><tr><th>Month</th><th>Payments</th><th>Our sum</th><th>City's total</th><th>Match</th></tr></thead><tbody></tbody></table></div>
+  </details>
+ </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $$ = (c, short) => { const n = c / 100, a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (short && a >= 1e9) return s + '$' + (a/1e9).toFixed(2) + 'B';
+  if (short && a >= 1e6) return s + '$' + (a/1e6).toFixed(a >= 1e8 ? 0 : 1) + 'M';
+  if (short && a >= 1e4) return s + '$' + Math.round(a/1e3) + 'K';
+  return s + '$' + a.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); };
+const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+let P, D0, agg = [], plist = [], pshown = 0, popen = new Set(), rk = '', rshown = 0, rlist = [];
+const date = d => new Date(D0 + d * 864e5);
+const dstr = d => date(d).toLocaleDateString('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'});
+const yearOf = d => date(d).getUTCFullYear();
+const srcOf = d => { const t = date(d); return `City Check Register, ${MN[t.getUTCMonth()]} ${t.getUTCFullYear()}`; };
+
+function stats() {
+  const paid = P.rows.filter(r => r[3] !== 3), tot = paid.reduce((t, r) => t + r[2], 0);
+  const ok = P.checks.filter(c => c.ok).length;
+  const co = paid.filter(r => P.vendors[r[1]][2] === 'co').reduce((t, r) => t + r[2], 0);
+  $('pstats').innerHTML = [
+    [$$(tot, true), 'paid out, Jan. 2016 to Nov. 2026'],
+    [paid.length.toLocaleString('en-US'), 'payments'],
+    [$$(co, true), 'of it to companies and organizations'],
+    [`${ok} of ${P.checks.length}`, "months match the city's own total to the cent"]
+  ].map(([n, l]) => `<div><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  const by = {}; for (const r of paid) { const y = yearOf(r[0]); by[y] = (by[y] || 0) + r[2]; }
+  const ys = Object.keys(by).sort(), max = Math.max(...Object.values(by));
+  $('ybars').innerHTML = ys.map(y => `<div class="ybar"><div class="v">${$$(by[y], true)}</div><div class="f" style="height:${by[y] / max * 125}px"></div></div>`).join('');
+  $('ylab').innerHTML = ys.map(y => `<div>${y}</div>`).join('');
+  $('ynote').textContent = "2026 runs through November, and the city never posted a July 2026 register. Big years usually mean big construction or bond payments, not more day-to-day spending. Payroll itself isn't in this register, but payroll taxes and retirement deposits are.";
+  $('pyear').innerHTML += ys.map(y => `<option>${y}</option>`).join('');
+  $('pkind').innerHTML += Object.entries(P.kinds).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
+}
+
+function aggregate() {
+  const y = $('pyear').value, m = new Map();
+  for (const r of P.rows) {
+    if (r[3] === 3 || (y && yearOf(r[0]) != y)) continue;
+    let a = m.get(r[1]); if (!a) m.set(r[1], a = {v: r[1], t: 0, n: 0, mx: 0, ys: new Set()});
+    a.t += r[2]; a.n++; if (r[2] > a.mx) a.mx = r[2]; a.ys.add(yearOf(r[0]));
+  }
+  agg = [...m.values()];
+}
+
+function prun() {
+  aggregate();
+  const w = $('pq').value.toLowerCase().split(/\s+/).filter(Boolean), k = $('pkind').value, s = $('psort').value;
+  plist = agg.filter(a => { const v = P.vendors[a.v]; return (!k || v[2] === k) && w.every(x => (v[1] + ' ' + P.kinds[v[2]]).toLowerCase().includes(x)); });
+  plist.sort(s === 'az' ? (a, b) => P.vendors[a.v][1].localeCompare(P.vendors[b.v][1]) : s === 'n' ? (a, b) => b.n - a.n : (a, b) => b.t - a.t);
+  pshown = 0; popen.clear(); $('prows').innerHTML = ''; pmore();
+  const tot = plist.reduce((t, a) => t + a.t, 0);
+  $('pcount').innerHTML = `<b>${plist.length.toLocaleString('en-US')}</b> payees · <b>${$$(tot)}</b> paid` + ($('pyear').value ? ` in ${$('pyear').value}` : '');
+}
+
+function yrs(set) { const a = [...set].sort(); return a.length === 1 ? a[0] : `${a[0]}–${a[a.length - 1]} (${a.length})`; }
+function prow(a) { const v = P.vendors[a.v];
+  return `<tr class="item" data-v="${a.v}" tabindex="0" aria-expanded="false"><td><div class="nm">${esc(v[1])}</div><div class="sub">${esc(P.kinds[v[2]])}</div></td><td>${$$(a.t)}</td><td>${a.n.toLocaleString('en-US')}</td><td>${$$(a.mx)}</td><td>${yrs(a.ys)}</td></tr>`; }
+function pmore() { const n = plist.slice(pshown, pshown + 40); $('prows').insertAdjacentHTML('beforeend', n.map(prow).join('')); pshown += n.length; $('pmore').hidden = pshown >= plist.length; }
+
+function pdet(vi) {
+  const rs = P.rows.filter(r => r[1] === vi), by = {};
+  for (const r of rs) if (r[3] !== 3) { const y = yearOf(r[0]); by[y] = (by[y] || 0) + r[2]; }
+  const recent = rs.slice().sort((a, b) => b[0] - a[0]).slice(0, 15);
+  const note = vi === 0 ? '<p class="src">Payments to individual people, such as refunds, reimbursements and small personal services, are added up here without names. The names are in the city\'s original PDFs.</p>' : '';
+  return `<tr class="det"><td colspan="5">${note}<div class="dgrid">${Object.keys(by).sort().map(y => `<div><span>${y}</span><b>${$$(by[y])}</b></div>`).join('')}</div>
+  <table class="mini"><thead><tr><th>Date</th><th>Type</th><th>Check / payment #</th><th>Amount</th></tr></thead><tbody>${recent.map(r => `<tr><td>${dstr(r[0])}</td><td>${P.types[r[3]]}</td><td>${r[4]}</td><td>${$$(r[2])}</td></tr>`).join('')}</tbody></table>
+  <div class="src">${rs.length > 15 ? `Latest 15 of ${rs.length} payments. ` : ''}Payee number ${esc(P.vendors[vi][0])} in the city's system. Source: the city's monthly check registers${recent[0] ? `, latest in ${esc(srcOf(recent[0][0]))}` : ''}.</div></td></tr>`;
+}
+function ptoggle(tr) { const v = +tr.dataset.v;
+  if (popen.has(v)) { popen.delete(v); tr.nextElementSibling?.classList.contains('det') && tr.nextElementSibling.remove(); tr.setAttribute('aria-expanded', 'false'); }
+  else { popen.add(v); tr.insertAdjacentHTML('afterend', pdet(v)); tr.setAttribute('aria-expanded', 'true'); } }
+
+const WHY = {
+  dup: ['Same amount twice', f => `Paid ${$$(f.c)} on ${dstr(f.d2)} (#${f.chk2}) and again on ${dstr(f.d)} (#${f.chk}), ${f.d - f.d2} days apart.`, 'Could be two separate orders, a contract paid in installments, or a real double payment.'],
+  jump: ['Sudden big jump', f => `Paid ${$$(f.c)} in ${f.y}, at least 5 times its average of ${$$(f.avg)} a year in the ${f.n} earlier year${f.n > 1 ? 's' : ''} it was paid.`, 'Often a big construction job or a new contract. Worth knowing what it was for and whether it was bid.'],
+  round: ['Large round amount', f => `One payment of exactly ${$$(f.c)} on ${dstr(f.d)} (#${f.chk}).`, 'Round amounts are often grants, development deals, deposits or settlements. Worth knowing which.']
+};
+function rrun() {
+  rlist = P.flags.filter(f => !rk || f.k === rk).sort((a, b) => b.c - a.c);
+  rshown = 0; $('rcards').innerHTML = ''; rmore();
+}
+function rmore() {
+  const n = rlist.slice(rshown, rshown + 30);
+  $('rcards').insertAdjacentHTML('beforeend', n.map(f => { const w = WHY[f.k], v = P.vendors[f.v];
+    return `<div class="rcard"><div class="k">${w[0]}</div><div class="t">${esc(v[1])}</div><div class="big">${$$(f.c)}</div><div class="s">${w[1](f)}</div><div class="w">${w[2]}</div><div class="src">Source: ${esc(f.d != null ? srcOf(f.d) : 'City Check Registers, ' + f.y)}</div></div>`; }).join(''));
+  rshown += n.length; $('rmore').hidden = rshown >= rlist.length;
+}
+
+function months() {
+  $('mtable').tBodies[0].innerHTML = P.checks.slice().reverse().map(c => { const [y, m] = c.m.split('-');
+    return `<tr><td>${MN[m - 1]} ${y}</td><td>${c.n.toLocaleString('en-US')}</td><td>${$$(c.sum)}</td><td>${$$(c.total)}</td><td class="${c.ok ? 'ok' : 'no'}">${c.ok ? '✓ Match' : 'Off'}</td></tr>`; }).join('')
+    + P.missing.map(m => { const [y, mo] = m.split('-'); return `<tr><td>${MN[mo - 1]} ${y}</td><td colspan="4">Not posted by the city</td></tr>`; }).join('');
+}
+
+fetch('payments.json').then(r => r.json()).then(d => {
+  P = d; D0 = Date.parse(P.start + 'T00:00:00Z');
+  stats(); prun(); months();
+  $('rb-count').textContent = P.flags.length;
+  $('review-btn').addEventListener('click', () => { const r = $('review'), open = r.hidden; r.hidden = !open;
+    $('review-btn').setAttribute('aria-expanded', open); $('rb-label').textContent = open ? 'Hide payments worth a closer look' : 'Show payments worth a closer look';
+    if (open && !rshown) rrun(); });
+  $('rtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; rk = b.dataset.k;
+    for (const x of $('rtabs').children) x.setAttribute('aria-pressed', x === b); rrun(); });
+  $('rmore').addEventListener('click', rmore);
+  let t; $('pq').addEventListener('input', () => { clearTimeout(t); t = setTimeout(prun, 150); });
+  ['pkind', 'pyear', 'psort'].forEach(id => $(id).addEventListener('change', prun));
+  $('pmore').addEventListener('click', pmore);
+  $('prows').addEventListener('click', e => { const tr = e.target.closest('tr.item'); if (tr) ptoggle(tr); });
+  $('prows').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr.item')) { e.preventDefault(); ptoggle(e.target); } });
+  addEventListener('claude:export', e => e.detail.setRows('#ptable', plist.map(a => ({'Paid to': P.vendors[a.v][1], 'Type': P.kinds[P.vendors[a.v][2]], 'Total paid': $$(a.t), 'Payments': a.n, 'Largest payment': $$(a.mx), 'Years paid': yrs(a.ys)}))));
+}).catch(() => { $('pcount').textContent = 'The payment data could not load. Please refresh the page.'; });
+}
+</script>
+
+<style>
 .about{background:var(--navy);color:#e6eaf0}
 .about h2{color:#fff}
 .agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:20px}
@@ -195,19 +404,21 @@ tr.det td{background:var(--panel);text-align:left;padding:14px}
   <div class="agrid">
    <div>
     <h3>The source</h3>
-    <p>Every number comes from the City of Green Bay's own budget books, published on the city's website: the 2025 Adopted Budget, the 2026 Adopted Budget and the 2027 Proposed Budget (Oct. 29, 2026). Each line names the PDF page it came from, so you can check it yourself.</p>
+    <p>Every number comes from the City of Green Bay's own records, published on the city's website: the 2025 Adopted Budget, the 2026 Adopted Budget, the 2027 Proposed Budget (Oct. 29, 2026), and the city's monthly check registers. Each budget line names the PDF page it came from, so you can check it yourself.</p>
+    <p>Every source file is saved, unchanged, in the <a href="https://github.com/greenbay-open-budget/greenbay-open-budget/tree/main/raw_data">raw_data folder</a> of this site's public code.</p>
     <h3 style="margin-top:18px">What it shows, and what it doesn't</h3>
     <ul>
      <li><b>Budgets</b> are what the city plans to spend. <b>Actual</b> figures are what it spent in a finished year (2023, 2024 and 2025).</li>
      <li>The 2027 figures are the <b>proposal</b>. The final adopted 2027 budget may differ.</li>
-     <li>This isn't every check the city writes. A public records request for the city's full payment register is pending, and every payment and vendor will be added when it arrives.</li>
+     <li><b>Who the city pays</b> comes from the city's monthly check registers, January 2016 to November 2026, which the city provided in answer to a public records request. July 2026 was never posted. The registers show who was paid and how much, but not what for or which department.</li>
+     <li>Payments to individual people, like refunds and reimbursements, are counted but their names are left out. The names are in the city's original files.</li>
      <li>Negative numbers in "money coming in" lines are revenue, the way the city's reports show it.</li>
      <li>Account names in the city's reports are cut off at 16 characters. Common ones are spelled out here; the rest are shown as printed.</li>
     </ul>
    </div>
    <div>
     <h3>Check that nothing was changed</h3>
-    <p>These are the SHA-256 fingerprints of the three budget files this site was built from. Anyone can download the same files from the city and confirm they match.</p>
+    <p>These are the SHA-256 fingerprints of the three budget files the budget search was built from. Anyone can download the same files from the city and confirm they match. Fingerprints for all 143 source files, including every check register, are in <a href="https://github.com/greenbay-open-budget/greenbay-open-budget/blob/main/SOURCES.md">SOURCES.md</a>.</p>
     <div class="fp" id="fps"></div>
     <h3 style="margin-top:18px">Who built this</h3>
     <p>Alan Greenberg built this on his own time as a volunteer for his campaign. No company built it or was paid for it, and no company Alan owns will ever take a city contract. As mayor, he'd have city staff build the official version, or award it through open public bidding.</p>
